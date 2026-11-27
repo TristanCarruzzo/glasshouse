@@ -59,8 +59,8 @@ html.resting #wall .layer{-webkit-animation-play-state:paused;animation-play-sta
 #now,#rows{position:relative}
 #now,.row h2,.tile{text-shadow:0 1px 12px rgba(0,0,0,.55)}
 
-#now{display:-webkit-flex;display:flex;-webkit-align-items:flex-end;align-items:flex-end;padding:0 112px;height:262px}
-#when{width:520px;-webkit-flex:0 0 auto;flex:0 0 auto}
+#now{display:-webkit-flex;display:flex;-webkit-align-items:flex-end;align-items:flex-end;-webkit-justify-content:center;justify-content:center;padding:0 112px;height:262px}
+#when{width:520px;-webkit-flex:0 0 auto;flex:0 0 auto;text-align:center}
 #clock{font-family:'Outfit',sans-serif;font-size:176px;line-height:.8;font-weight:300;letter-spacing:-4px}
 /* The hour cycle, in 12-hour time only: small enough to stay inside #when,
    which is sized for the digits alone. */
@@ -77,7 +77,7 @@ html.resting #wall .layer{-webkit-animation-play-state:paused;animation-play-sta
 /* Switched off, the clock keeps its space, so the rows and Last watched stay put. */
 .no-clock #when{visibility:hidden}
 #source{-webkit-flex:1 1 auto;flex:1 1 auto;min-width:0;padding-left:24px;border-left:1px solid #2a2825;padding-bottom:2px}
-#source.none{visibility:hidden}
+#source.none{display:none}
 #srcKind{font-size:23px;color:#e9ad55}
 /* Room above and below the line for tall accents and descenders, which overflow:hidden cut at line-height 1 ("g" in "Logik"); the padding makes room while keeping the baseline unchanged. */
 #srcTitle{font-family:'Outfit',sans-serif;font-size:70px;line-height:1;font-weight:400;letter-spacing:-1px;margin:-4px 0 4px;padding:12px 0 8px;
@@ -251,6 +251,7 @@ html.resting #wall .layer{-webkit-animation-play-state:paused;animation-play-sta
   display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
 #rows.scrolled{-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0,#000 44px);mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0,#000 44px)}
 #rows:before,#rows:after{content:"";-webkit-flex:1 1 0;flex:1 1 0}
+#rows:before{-webkit-flex-grow:3;flex-grow:3}
 /* Along the bottom, as on LG's Home: the row in focus sits at the bottom and
    the rows after it wait below the screen. A spacer the area's height above
    the rows lets even the first row scroll down to the bottom; moving down a
@@ -274,7 +275,7 @@ html.resting #wall .layer{-webkit-animation-play-state:paused;animation-play-sta
    the minutes change: at the standard clock's size Outfit's own run from 245px
    for 3:11 to 341px for 3:09. */
 .alternative #clock{font-variant-numeric:tabular-nums;-webkit-font-feature-settings:"tnum";font-feature-settings:"tnum"}
-.alternative:not(.arranging) .row > h2{display:none}
+#stage:not(.arranging) .row > h2{display:none}
 .alternative .row{margin-bottom:10px}
 .alternative .tile{border-radius:18px;margin-right:12px;background:rgba(12,11,10,.45)}
 .alternative .tile.focus{background:rgba(20,19,16,.86)}
@@ -305,6 +306,8 @@ html.resting #wall .layer{-webkit-animation-play-state:paused;animation-play-sta
    offsetLeft is always from the track, also before it has been moved; its own
    layer, so a move is not a repaint of every tile in it. */
 .track{position:relative;display:-webkit-flex;display:flex;white-space:nowrap;will-change:transform}
+/* Spacers centre a row that fits and shrink to nothing once it overflows, so scrolling still starts at the first tile. */
+.track:before,.track:after{content:"";-webkit-flex:1 0 0;flex:1 0 0}
 /* While the pointer is over a row with more to one side, a soft arrow shows
    there: resting the pointer on that end glides the row. */
 .wrap .edge{position:absolute;top:0;bottom:0;width:96px;opacity:0;pointer-events:none;z-index:1;
@@ -323,11 +326,11 @@ html.resting #wall .layer{-webkit-animation-play-state:paused;animation-play-sta
 .row:not(.active) .tile{opacity:.58}
 .tile.focus{background:rgba(20,19,16,.86);outline-color:#ece7df;opacity:1}
 
-.app{width:168px;padding:14px;text-align:center}
-.app img,.app .mono{display:block;width:112px;height:112px;margin:0 auto;border-radius:14px}
-.app .mono{background:#2a2825;color:#ece7df;font-family:'Outfit',sans-serif;font-size:44px;font-weight:300;line-height:112px}
+.app{width:176px;padding:14px;text-align:center}
+.app img,.app .mono{display:block;width:144px;height:144px;margin:0 auto;border-radius:18px}
+.app .mono{background:#2a2825;color:#ece7df;font-family:'Outfit',sans-serif;font-size:56px;font-weight:300;line-height:144px}
 .app .nm{font-size:21px;font-weight:600;margin-top:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.no-app-labels .app{width:140px}
+.no-app-labels .app{width:176px}
 .no-app-labels.alternative .app{width:124px}
 .no-app-labels .app .nm{display:none}
 /* Dark monochrome icons on transparent (AirPlay on webOS 4) sit on warm white
@@ -516,12 +519,12 @@ html.resting #wall .layer{-webkit-animation-play-state:paused;animation-play-sta
 /* More apps: the Apps row's folder. Its tile shows the first four icons
    small; OK opens them all as a grid over the screen, Back closes it. */
 /* white-space: the row's track is nowrap, which would keep the four on one line. */
-.app .fold{display:block;width:112px;height:112px;margin:0 auto;border-radius:14px;background:#2a2825;padding:10px;
+.app .fold{display:block;width:144px;height:144px;margin:0 auto;border-radius:18px;background:#2a2825;padding:11px;
   font-size:0;line-height:0;text-align:left;white-space:normal;overflow:hidden}
-.app .fold i{display:inline-block;width:42px;height:42px;margin:0 8px 8px 0;border-radius:7px;background:#141310;
-  font-style:normal;font-family:'Outfit',sans-serif;font-size:20px;line-height:42px;text-align:center;color:#a39d93;overflow:hidden}
+.app .fold i{display:inline-block;width:56px;height:56px;margin:0 10px 10px 0;border-radius:7px;background:#141310;
+  font-style:normal;font-family:'Outfit',sans-serif;font-size:26px;line-height:56px;text-align:center;color:#a39d93;overflow:hidden}
 .app .fold i:nth-child(2n){margin-right:0}
-.app .fold i img{display:block;width:42px;height:42px;border-radius:7px}
+.app .fold i img{display:block;width:56px;height:56px;border-radius:9px}
 .tile .fld{display:none;position:absolute;left:50%;top:50%;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);
   font-size:18px;color:#ece7df;background:#000;padding:3px 10px;border-radius:4px;white-space:nowrap}
 .tile.folded .fld{display:block}
